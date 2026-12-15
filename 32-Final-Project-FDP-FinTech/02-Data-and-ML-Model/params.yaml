@@ -1,0 +1,9 @@
+model:
+  loss: log_loss
+  random_state: 42
+  
+mlflow:
+  tracking_uri: "http://localhost:5000"
+  experiment_name: "fraud_detection"
+  cts_experiment_name: "fraud_detection_cts"
+  
