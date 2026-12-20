@@ -1,0 +1,43 @@
+services:
+  jenkins:
+    image: fozouni/jenkins:6ff0e37a58c178fa7b9cef79fd4027a270531707
+    container_name: jenkins
+    ports:
+      - "8080:8080"
+    volumes:
+      - jenkins-data:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - JENKINS_OPTS=--httpPort=8080
+      # - TZ=Asia/Tehran #If you wanted to Jenkins has Tehran Time not UTC 
+    user: root
+    restart: unless-stopped
+    
+  mlflow:
+    image: fozouni/mlflow:6ff0e37a58c178fa7b9cef79fd4027a270531707
+    container_name: mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow/data
+      - mlflow-runs:/mlflow/mlruns
+    environment:
+      - MLFLOW_SERVER_ALLOWED_HOSTS=mlflow.elmedade.ir,mlflow:5000
+      - MLFLOW_SERVER_CORS_ALLOWED_ORIGINS=https://mlflow.elmedade.ir
+    user: root
+    restart: unless-stopped
+
+  fastapi:
+    image: fozouni/fastapi:6ff0e37a58c178fa7b9cef79fd4027a270531707
+    container_name: fastapi
+    ports:
+      - "8000:8000"
+    user: root
+    restart: unless-stopped
+    depends_on:
+      - mlflow
+  
+volumes:
+  jenkins-data:
+  mlflow-data:
+  mlflow-runs:

@@ -1,0 +1,1 @@
+$WD=$pwd ; cd 'C:\virtual-envs\' ; .mlops\Scripts\activate ; cd $WD
