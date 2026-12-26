@@ -1,0 +1,41 @@
+log:
+  level: INFO
+
+accessLog: {}
+
+api:
+  dashboard: true
+  insecure: false        
+
+ping: {}                 
+
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  websecure:
+    address: ":443"
+
+providers:
+  docker:
+    exposedByDefault: false
+    network: traefik
+  file:
+    directory: /etc/traefik/dynamic
+    watch: true
+
+certificatesResolvers:
+  mycert:
+    acme:
+      email: YOUR-EMAIL@gmail.con
+      storage: /acme/acme.json
+      # While testing, uncomment the next line to avoid Let's Encrypt rate limits.
+      # Delete ./acme/acme.json when you switch back to production.
+      # caServer: https://acme-staging-v02.api.letsencrypt.org/directory
+      httpChallenge:           # exactly ONE challenge type per resolver
+        entryPoint: web

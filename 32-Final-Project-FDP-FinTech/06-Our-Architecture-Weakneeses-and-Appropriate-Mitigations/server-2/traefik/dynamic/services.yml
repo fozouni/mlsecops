@@ -1,0 +1,51 @@
+http:
+  middlewares:
+    # Shared by the Traefik dashboard, Prometheus and MLflow (referenced as dashboard-auth@file).
+    # Generate the entry with:  htpasswd -nb admin 'your-password'
+    # Paste the output below (no `$` escaping needed in this file).
+    # username is admin and password is mlsecops
+    dashboard-auth:
+      basicAuth:
+        users:
+          - "admin:$apr1$n0DtG4HM$dwnavVMa.oT34jROOhuox0"
+
+  routers:
+    jenkins:
+      rule: Host(`jenkins.elmedade.ir`)
+      entryPoints:
+        - websecure
+      service: jenkins
+      tls:
+        certResolver: mycert
+
+    mlflow:
+      rule: Host(`mlflow.elmedade.ir`)
+      entryPoints:
+        - websecure
+      middlewares:
+        - dashboard-auth
+      service: mlflow
+      tls:
+        certResolver: mycert
+
+    fastapi:
+      rule: Host(`fastapi.elmedade.ir`)
+      entryPoints:
+        - websecure
+      service: fastapi
+      tls:
+        certResolver: mycert
+
+  services:
+    jenkins:
+      loadBalancer:
+        servers:
+          - url: "http://10.10.10.3:8080"
+    mlflow:
+      loadBalancer:
+        servers:
+          - url: "http://10.10.10.3:5000"
+    fastapi:
+      loadBalancer:
+        servers:
+          - url: "http://10.10.10.3:8000"

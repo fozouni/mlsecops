@@ -17,6 +17,8 @@ paths = [
   "14-Kafka-05-Security/14-Kafka-05-P2-and-P3-SSL-and-ACL/server.properties",
   "14-MLSecOps-Kafka-05-Security/14-Kafka-05-P2-and-P3-SSL-and-ACL/server.properties",
   "23-MLflow-04-Security/23-MLflow-04-P2/23-MLflow-04-P2.md",
-  "32-Final-Project-FDP-FinTech/05-Deployment-VPC/server-1/docker-compose.yml"
+  "32-Final-Project-FDP-FinTech/05-Deployment-VPC/server-1/docker-compose.yml",
+  "32-Final-Project-FDP-FinTech/06-Our-Architecture-Weakneeses-and-Appropriate-Mitigations/MLSecOps-Project-Guide-P6.md",
+  "32-Final-Project-FDP-FinTech/06-Our-Architecture-Weakneeses-and-Appropriate-Mitigations/server-1/docker-compose.yml"
 
 ]
